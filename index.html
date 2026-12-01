@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Биржевой тренажёр</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Биржевой тренажёр</h1>
+      <p>Учебная симуляция: деньги виртуальные, компании и цены вымышлены. Покупайте и продавайте акции, следите за капиталом.</p>
+    </div>
+    <div class="ctrls">
+      <button class="btn" id="pause" type="button" aria-pressed="false">Пауза</button>
+      <div class="seg" role="group" aria-label="Скорость рынка">
+        <button type="button" data-speed="1" aria-pressed="true">1×</button>
+        <button type="button" data-speed="2" aria-pressed="false">2×</button>
+        <button type="button" data-speed="5" aria-pressed="false">5×</button>
+      </div>
+      <button class="btn" id="reset" type="button">Сбросить счёт</button>
+    </div>
+  </header>
+
+  <section class="stats" id="stats" aria-label="Итоги счёта"></section>
+
+  <div class="layout">
+    <aside class="panel">
+      <h2>Рынок</h2>
+      <div id="market" class="market"></div>
+    </aside>
+
+    <main class="stack">
+      <section class="panel">
+        <div id="chartHead" class="chead"></div>
+        <div id="chart" class="chartbox"></div>
+      </section>
+
+      <section class="panel">
+        <div class="trade-top">
+          <h2>Сделка</h2>
+          <div class="seg" role="group" aria-label="Тип сделки">
+            <button type="button" id="modeBuy" aria-pressed="true">Купить</button>
+            <button type="button" id="modeSell" aria-pressed="false">Продать</button>
+          </div>
+        </div>
+        <form id="tradeForm" class="trade-grid" autocomplete="off">
+          <div class="field">
+            <label for="qty">Количество акций</label>
+            <input id="qty" type="number" min="1" step="1" inputmode="numeric" value="10">
+            <div class="quick" id="quick">
+              <button type="button" data-q="1">1</button>
+              <button type="button" data-q="10">10</button>
+              <button type="button" data-q="50">50</button>
+              <button type="button" data-q="100">100</button>
+              <button type="button" data-q="max">Максимум</button>
+            </div>
+          </div>
+          <div class="sum">
+            <div class="row"><span>Цена акции</span><span id="tPrice"></span></div>
+            <div class="row"><span id="tAvailK">Доступно</span><span id="tAvail"></span></div>
+            <div class="row"><span>Комиссия (0,1 %)</span><span id="tFee"></span></div>
+            <div class="row"><strong id="tTotalK">Итого</strong><strong id="tTotal" class="num"></strong></div>
+            <button class="go" id="submit" type="submit">Купить</button>
+            <div class="msg" id="msg" role="status" aria-live="polite"></div>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <div class="lower">
+    <section class="panel">
+      <h2>Портфель</h2>
+      <div id="portfolio" class="tbl"></div>
+    </section>
+    <section class="panel">
+      <h2>Журнал сделок</h2>
+      <div id="history"></div>
+    </section>
+  </div>
+
+  <p class="foot">Цены меняются случайно и не связаны с реальным рынком. Это учебная модель, а не инвестиционная рекомендация. Счёт сохраняется в этом браузере.</p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
